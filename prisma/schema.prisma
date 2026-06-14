@@ -1,0 +1,474 @@
+// CarPrices.ae — data model (migrated from the Strapi CMS export).
+// Cars hierarchy: Brand → Model → Trim (year lives on the trim), plus BodyType.
+// Blog: Article → Author / Category / Tag. Plus dealers, leads, newsletter.
+// Strapi numeric ids are preserved as primary keys to keep relationships intact.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ----------------------------- CARS -----------------------------
+
+model Brand {
+  id          Int      @id
+  name        String
+  slug        String   @unique
+  description String?  @db.Text
+  country     String?
+  logoUrl     String?
+  coverUrl    String?
+  isPopular   Boolean  @default(false)
+  // migrated from Strapi: brand seo + brand_section editorial block
+  metaTitle       String? @db.Text
+  metaDescription String? @db.Text
+  brandSection    String? @db.Text
+  models      Model[]
+  trims       Trim[]
+  articles    Article[] @relation("BrandArticles")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([isPopular])
+}
+
+model BodyType {
+  id       Int     @id
+  name     String
+  slug     String  @unique
+  imageUrl String?
+  models   Model[]
+  trims    Trim[]
+}
+
+enum ListingStatus {
+  LIVE
+  PAUSED
+  DRAFT
+}
+
+model Model {
+  id                 Int           @id
+  name               String
+  slug               String
+  metaTitle          String?       @db.Text
+  description        String?       @db.Text
+  status             ListingStatus @default(LIVE)
+  isFeatured         Boolean       @default(false)
+  isElectricFeatured Boolean       @default(false)
+  featuredImage      String?
+  brandId            Int
+  brand              Brand     @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  bodyTypeId         Int?
+  bodyType           BodyType? @relation(fields: [bodyTypeId], references: [id])
+  trims              Trim[]
+  // denormalised aggregates for fast listing/filter pages
+  minPrice           Float?
+  maxPrice           Float?
+  years              Int[]     @default([])
+  latestYear         Int?      // max trim year — drives newest-first listing sort
+  articles           Article[] @relation("ModelArticles")
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  @@unique([brandId, slug])
+  @@index([bodyTypeId])
+  @@index([isFeatured])
+  @@index([minPrice])
+  @@index([status])
+  @@index([status, isFeatured])
+  @@index([status, minPrice])
+  @@index([status, maxPrice])
+  @@index([status, latestYear])
+}
+
+model Trim {
+  id          Int     @id
+  name        String
+  slug        String
+  mainSlug    String? @db.Text
+  description String? @db.Text
+  year        Int?
+  price       Float?
+
+  // powertrain
+  engine          String?
+  displacement    Float?
+  power           Float?
+  torque          String?
+  transmission    String?
+  gearBox         String?
+  drive           String?
+  fuelType        String?
+  motor           String?
+  motorType       String?
+  batteryCapacity String?
+  chargingTime    String?
+  batteryWarranty String?
+  range           Float?
+  zeroToHundred   Float?
+  topSpeed        Float?
+  fuelConsumption Float?
+  cylinders       String?
+
+  // body / dimensions
+  airbags         Int?
+  doors           Int?
+  frontBrakes     String?
+  rearBrakes      String?
+  length          Float?
+  width           Float?
+  height          Float?
+  wheelbase       Float?
+  weight          Float?
+  fuelTankSize    String?
+  wheels          String?
+  tyresFront      String?
+  tyresRear       String?
+  cargoSpace      String?
+  seatingCapacity String?
+
+  // feature flags (drive the spec sheet + filters)
+  haveAbs                  Boolean @default(false)
+  haveFrontAirbags         Boolean @default(false)
+  haveSideAirbags          Boolean @default(false)
+  haveRearAirbags          Boolean @default(false)
+  haveFrontParkAssist      Boolean @default(false)
+  haveRearParkAssist       Boolean @default(false)
+  haveRearParkingCamera    Boolean @default(false)
+  have360ParkingCamera     Boolean @default(false)
+  haveCruiseControl        Boolean @default(false)
+  haveAdaptiveCruiseControl Boolean @default(false)
+  haveLaneChangeAssist     Boolean @default(false)
+  haveLeatherInterior      Boolean @default(false)
+  haveFabricInterior       Boolean @default(false)
+  haveAppleCarPlay         Boolean @default(false)
+  haveAndroidAuto          Boolean @default(false)
+  haveRearSeatEntertainment Boolean @default(false)
+  haveCooledSeats          Boolean @default(false)
+  haveClimateControl       Boolean @default(false)
+  haveMusic                Boolean @default(false)
+  haveTechnology           Boolean @default(false)
+  havePerformance          Boolean @default(false)
+
+  // category flags (power quick-search / segment pages)
+  isLuxury           Boolean @default(false)
+  isPremiumLuxury    Boolean @default(false)
+  isAffordableLuxury Boolean @default(false)
+  isSafety           Boolean @default(false)
+  isFuelEfficient    Boolean @default(false)
+  isOffRoad          Boolean @default(false)
+  isDuneBashing      Boolean @default(false)
+  isSpacious         Boolean @default(false)
+  isElectric         Boolean @default(false)
+  isManualTransmission Boolean @default(false)
+  isDiscontinued     Boolean @default(false)
+  highTrim           Boolean @default(false)
+
+  // media
+  featuredImage String?
+  galleryImages String[] @default([])
+
+  // editorial / seo (migrated from Strapi: key_features component + trim seo)
+  keyFeatures     String[] @default([])
+  metaTitle       String?  @db.Text
+  metaDescription String?  @db.Text
+
+  // relations
+  modelId    Int
+  model      Model     @relation(fields: [modelId], references: [id], onDelete: Cascade)
+  brandId    Int?
+  brand      Brand?    @relation(fields: [brandId], references: [id])
+  bodyTypeId Int?
+  bodyType   BodyType? @relation(fields: [bodyTypeId], references: [id])
+
+  // admin-definable flexible layer (AutoHub-style)
+  customSpecs    TrimSpec[]
+  customFeatures TrimFeature[]
+  customFields   TrimField[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([modelId])
+  @@index([brandId])
+  @@index([bodyTypeId])
+  @@index([year])
+  @@index([price])
+  @@index([fuelType])
+  @@index([isElectric])
+  @@index([isLuxury])
+  @@index([isOffRoad])
+}
+
+// ----------------------------- BLOG -----------------------------
+
+model Article {
+  id              Int        @id
+  title           String     @db.Text
+  metaTitle       String?    @db.Text
+  slug            String     @unique
+  summary         String?    @db.Text
+  content         String?    @db.Text
+  coverImage      String?
+  type            String     @default("news") // "news" | "review"
+  featured        Boolean    @default(false)
+  viewCount       Int        @default(0)
+  helpfulYes      Int        @default(0)
+  helpfulNo       Int        @default(0)
+  readMinutes     Int?
+  authorId        Int?
+  author          Author?    @relation(fields: [authorId], references: [id])
+  categories      Category[] @relation("ArticleCategories")
+  tags            Tag[]      @relation("ArticleTags")
+  brands          Brand[]    @relation("BrandArticles")
+  models          Model[]    @relation("ModelArticles")
+  publishedAt     DateTime?
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+
+  @@index([type])
+  @@index([featured])
+  @@index([publishedAt])
+}
+
+model Author {
+  id          Int       @id
+  name        String
+  email       String?
+  bio         String?   @db.Text
+  position    String?
+  location    String?
+  avatar      String?
+  instagram   String?
+  twitter     String?
+  linkedin    String?
+  articles    Article[]
+}
+
+model Category {
+  id       Int       @id
+  name     String
+  slug     String    @unique
+  popular  Boolean   @default(false)
+  articles Article[] @relation("ArticleCategories")
+}
+
+model Tag {
+  id       Int       @id
+  title    String
+  slug     String    @unique
+  popular  Boolean   @default(false)
+  articles Article[] @relation("ArticleTags")
+}
+
+// --------------------------- DEALERS ----------------------------
+
+model Dealer {
+  id        Int     @id
+  name      String
+  slug      String?
+  emirate   String?
+  address   String? @db.Text
+  phone     String?
+  website   String?
+  logoUrl   String?
+  createdAt DateTime @default(now())
+
+  @@index([emirate])
+}
+
+// ---------------------- LEADS / ENGAGEMENT ----------------------
+
+model Lead {
+  id        Int      @id @default(autoincrement())
+  type      String   // best-price | finance | insurance | tradein | testdrive | concierge | chat
+  status    String   @default("new") // new | contacted | won | lost
+  name      String?
+  phone     String?
+  email     String?
+  carRef    String?
+  message   String?  @db.Text
+  payload   Json?
+  source    String?  // chatbot | aifunnel | model | calculator | concierge
+  createdAt DateTime @default(now())
+
+  @@index([type])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model NewsletterSubscription {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}
+
+// ------------------- SEO / BRANDING / CAMPAIGNS -------------------
+
+model SeoPage {
+  id              Int      @id @default(autoincrement())
+  keyword         String
+  title           String
+  url             String
+  metaDescription String?  @db.Text
+  clicks          Int      @default(0)
+  position        Float    @default(0)
+  indexed         Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+// Single-row global site configuration (branding + active promo banner).
+model SiteConfig {
+  id         Int      @id @default(1)
+  accent     String   @default("#2e9bff")
+  accent600  String   @default("#1f86ec")
+  accent700  String   @default("#1768c2")
+  accentGlow String   @default("46 155 255")
+  edges      String   @default("rounded") // rounded | sharp
+  campActive Boolean  @default(false)
+  campLabel  String?
+  campCta    String?
+  campEmoji  String?
+  campHref   String?
+  updatedAt  DateTime @updatedAt
+}
+
+model Campaign {
+  id          Int      @id @default(autoincrement())
+  name        String
+  banner      String?
+  cta         String?
+  color       String?  @default("#2e9bff")
+  channels    String[] @default([])
+  status      String   @default("active") // active | paused | ended | scheduled
+  budget      Float    @default(0)
+  spent       Float    @default(0)
+  impressions Int      @default(0)
+  clicks      Int      @default(0)
+  leads       Int      @default(0)
+  startsAt    DateTime?
+  endsAt      DateTime?
+  createdAt   DateTime @default(now())
+}
+
+// ---------------------- ADMIN AUTH / RBAC ----------------------
+
+enum AdminRole {
+  SUPER_ADMIN
+  ADMIN
+  EDITOR
+  VIEWER
+}
+
+model AdminUser {
+  id           Int       @id @default(autoincrement())
+  email        String    @unique
+  name         String
+  passwordHash String
+  role         AdminRole @default(VIEWER)
+  permissions  String[]  @default([]) // granular: cars, leads, seo, branding, campaigns, users
+  active       Boolean   @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@index([role])
+}
+
+// ============================================================
+// Flexible, admin-definable inventory layer (AutoHub-style).
+// SpecDef/FeatureDef/FieldDef are the admin-managed definitions;
+// the Trim* tables hold per-trim values. Coexists with the fixed
+// spec columns above (those keep powering filters + the spec sheet).
+// ============================================================
+
+model SpecDef {
+  id        String     @id @default(cuid())
+  name      String
+  slug      String     @unique
+  unit      String?
+  type      String     @default("text") // text | number | select | boolean
+  options   String[]   @default([])     // for type=select
+  group     String?                      // section heading on the spec sheet
+  featured  Boolean    @default(false)
+  order     Int        @default(0)
+  // built-ins mirror a fixed Trim column (seeded, locked); custom specs have column=null
+  column    String?    @unique
+  builtin   Boolean    @default(false)
+  createdAt DateTime   @default(now())
+  values    TrimSpec[]
+
+  @@index([order])
+}
+
+model TrimSpec {
+  id        String  @id @default(cuid())
+  trimId    Int
+  trim      Trim    @relation(fields: [trimId], references: [id], onDelete: Cascade)
+  specDefId String
+  specDef   SpecDef @relation(fields: [specDefId], references: [id], onDelete: Cascade)
+  value     String
+
+  @@unique([trimId, specDefId])
+  @@index([specDefId])
+  @@index([trimId])
+}
+
+model FeatureDef {
+  id        String        @id @default(cuid())
+  name      String
+  slug      String        @unique
+  group     String?       // e.g. Safety, Comfort, Technology
+  order     Int           @default(0)
+  // built-ins mirror a fixed Trim boolean column (seeded, locked); custom features have flag=null
+  flag      String?       @unique
+  builtin   Boolean       @default(false)
+  createdAt DateTime      @default(now())
+  trims     TrimFeature[]
+
+  @@index([order])
+}
+
+model TrimFeature {
+  trimId       Int
+  trim         Trim       @relation(fields: [trimId], references: [id], onDelete: Cascade)
+  featureDefId String
+  featureDef   FeatureDef @relation(fields: [featureDefId], references: [id], onDelete: Cascade)
+
+  @@id([trimId, featureDefId])
+  @@index([featureDefId])
+}
+
+model FieldDef {
+  id         String      @id @default(cuid())
+  name       String
+  slug       String      @unique
+  type       String      @default("text") // text | number | select | boolean
+  options    String[]    @default([])
+  showOnSite Boolean     @default(true)
+  order      Int         @default(0)
+  createdAt  DateTime    @default(now())
+  values     TrimField[]
+
+  @@index([order])
+}
+
+model TrimField {
+  id         String   @id @default(cuid())
+  trimId     Int
+  trim       Trim     @relation(fields: [trimId], references: [id], onDelete: Cascade)
+  fieldDefId String
+  fieldDef   FieldDef @relation(fields: [fieldDefId], references: [id], onDelete: Cascade)
+  value      String
+
+  @@unique([trimId, fieldDefId])
+  @@index([fieldDefId])
+  @@index([trimId])
+}

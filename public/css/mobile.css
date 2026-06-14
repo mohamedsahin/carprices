@@ -1,0 +1,212 @@
+/* ============================================================
+   CarPrices.ae — Mobile & responsive refinements
+   Loaded LAST on every route (after tokens/app/market), so these
+   rules layer on top of the design system. Desktop is untouched;
+   everything here is gated behind max-width media queries.
+
+   Breakpoints:
+     ≤ 1024px  large tablet / small laptop
+     ≤ 768px   tablet / large phone (landscape)
+     ≤ 560px   phone
+     ≤ 380px   small phone
+   ============================================================ */
+
+/* ---- Never allow accidental horizontal scroll ----
+   Use overflow-x: clip (not hidden): clip prevents horizontal scroll
+   WITHOUT turning html/body into a scroll container, so descendant
+   position: sticky (filters, sidebars, header) keeps working. */
+html, body { max-width: 100%; overflow-x: clip; }
+
+/* ---- App-like feel: no blue tap flash, momentum scrolling ---- */
+* { -webkit-tap-highlight-color: transparent; }
+body { -webkit-overflow-scrolling: touch; }
+
+/* iOS: respect notch / home-indicator safe areas on fixed UI */
+@supports (padding: max(0px)) {
+  .mobile-leadbar { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+  .nav-sheet { padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+  .cpc-panel { padding-bottom: env(safe-area-inset-bottom); }
+}
+
+/* ============================================================
+   NATIVE APP SHELL  (phones / tablets ≤ 920px)
+   A fixed bottom tab bar + slimmer header turn the site into a
+   mobile app. Desktop keeps the classic top nav (tab bar hidden).
+   ============================================================ */
+:root { --app-tabbar-h: 60px; }
+
+/* hidden by default — only the mobile media query reveals it */
+.app-tabbar { display: none; }
+
+@media (max-width: 920px) {
+  /* the desktop hamburger is replaced by the bottom tabs */
+  .nav-burger, .nav-sheet { display: none !important; }
+
+  /* slimmer, app-like sticky header */
+  .nav-inner { height: 54px; gap: 12px; }
+  .nav-logo img { height: 22px; }
+
+  /* ---- the bottom tab bar itself ---- */
+  .app-tabbar {
+    display: flex; align-items: stretch; justify-content: space-around;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 75;
+    height: calc(var(--app-tabbar-h) + env(safe-area-inset-bottom, 0px));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: color-mix(in oklab, var(--bg) 85%, transparent);
+    backdrop-filter: blur(20px) saturate(1.4);
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -8px 28px rgba(0,0,0,.2);
+  }
+  .app-tab {
+    flex: 1; min-width: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 3px; padding-top: 9px;
+    color: var(--text-dim);
+    font-family: var(--font-display); font-weight: 600; font-size: 10px;
+    transition: color .15s var(--ease), transform .12s var(--ease);
+  }
+  .app-tab .att-ico { display: grid; place-items: center; width: 26px; height: 26px; }
+  .app-tab .att-ico svg { width: 23px; height: 23px; }
+  .app-tab .att-lbl { line-height: 1; white-space: nowrap; }
+  .app-tab.active { color: var(--accent); }
+  .app-tab:active { transform: scale(.9); }
+
+  /* raised center action (AI Finder) — the app's signature CTA */
+  .app-tab-center { justify-content: flex-end; }
+  .app-tab-center .att-ico {
+    width: 54px; height: 54px; margin-top: -26px; margin-bottom: 3px;
+    border-radius: 50%; background: var(--accent); color: #fff;
+    border: 4px solid var(--bg);
+    box-shadow: 0 10px 26px rgba(var(--accent-glow), .55);
+  }
+  .app-tab-center .att-ico svg { width: 25px; height: 25px; }
+
+  /* reserve space so page content clears the tab bar */
+  body:has(.app-tabbar) { padding-bottom: calc(var(--app-tabbar-h) + env(safe-area-inset-bottom, 0px) + 6px); }
+
+  /* model page's sticky lead bar rides ABOVE the tab bar */
+  body:has(.app-tabbar) .mobile-leadbar { bottom: calc(var(--app-tabbar-h) + env(safe-area-inset-bottom, 0px)); }
+  body:has(.app-tabbar):has(.mobile-leadbar) { padding-bottom: calc(var(--app-tabbar-h) + 66px + env(safe-area-inset-bottom, 0px)); }
+
+  /* Floating launchers ride just above the tab bar.
+     !important because chatbot.js / whatsapp.js set an inline style.bottom
+     (hardcoded for the no-tab-bar layout) that would otherwise win. */
+  .cpc-launcher { right: 14px; bottom: calc(var(--app-tabbar-h) + env(safe-area-inset-bottom, 0px) + 12px) !important; }
+  .wa-launcher  { left: 14px;  bottom: calc(var(--app-tabbar-h) + env(safe-area-inset-bottom, 0px) + 12px) !important; }
+  .cpc-nudge    { right: 14px; bottom: calc(var(--app-tabbar-h) + env(safe-area-inset-bottom, 0px) + 70px) !important; max-width: calc(100vw - 28px); }
+
+  /* on the model page they clear the lead bar too */
+  body:has(.mobile-leadbar) .cpc-launcher,
+  body:has(.mobile-leadbar) .wa-launcher { bottom: calc(var(--app-tabbar-h) + 66px + env(safe-area-inset-bottom, 0px) + 12px) !important; }
+  body:has(.mobile-leadbar) .cpc-nudge   { bottom: calc(var(--app-tabbar-h) + 66px + env(safe-area-inset-bottom, 0px) + 70px) !important; }
+}
+
+/* ============================================================
+   APP-LIKE TOUCH FEEDBACK — press states on cards/controls.
+   ============================================================ */
+@media (max-width: 920px) {
+  .card-hover:active, .lcard:active, .lead-tile:active, .trim:active,
+  .chip:active, .seg button:active, .rec-card:active, .aif-chip:active,
+  .aif-row:active, .faq-q:active, .offer:active { transform: scale(.985); }
+}
+
+/* ============================================================
+   TYPOGRAPHY & RHYTHM — tighten the vertical scale on phones so
+   sections don't feel like endless scrolling.
+   ============================================================ */
+@media (max-width: 560px) {
+  :root {
+    --t-h1: clamp(2rem, 8.5vw, 2.8rem);
+    --t-h2: clamp(1.55rem, 6.5vw, 2.1rem);
+    --t-h3: clamp(1.3rem, 5.2vw, 1.7rem);
+  }
+  .section { padding: 44px 0; }
+  .section-head { margin-bottom: 26px; }
+}
+
+/* ============================================================
+   TOUCH TARGETS — comfortable tap sizes (≥44px) on phones.
+   ============================================================ */
+@media (max-width: 768px) {
+  .btn { padding: 1em 1.5em; }
+  .btn-sm { padding: .85em 1.2em; }
+  .nav-links a, .chip, .search-tags a { min-height: 40px; display: inline-flex; align-items: center; }
+  .lcard .lc-save { width: 40px; height: 40px; }
+  .view-toggle button { width: 44px; height: 40px; }
+}
+
+/* ============================================================
+   CARDS — mobile-specific card treatment: comfortable padding,
+   full-width primary actions, edge-to-edge feel on small phones.
+   ============================================================ */
+@media (max-width: 560px) {
+  .card-pad { padding: 18px; }
+
+  /* listing cards: roomier tap area, full-width CTA in the footer */
+  .lcard .lc-body { padding: 16px; gap: 10px; }
+  .lcard .lc-amt { font-size: 1.45rem; }
+  .lcard .lc-foot { flex-direction: column; align-items: stretch; gap: 10px; }
+  .lcard .lc-foot .lc-cta { width: 100%; justify-content: center; }
+
+  /* lead tiles: 2-up is fine, but give them breathing room */
+  .leadbar { gap: 12px; }
+  .lead-tile { padding: 18px; min-height: 0; }
+  .lead-tile h4 { margin-top: 12px; }
+
+  /* dealer offer rows already stack via market.css — make CTA full width */
+  .offer .o-cta .btn { width: 100%; }
+
+  /* sticky detail lead card: full-width primary CTA */
+  .leadcard { padding: 20px; }
+
+  /* AI funnel / chatbot inline cards: tighten */
+  .aif-body, .aif-head { padding-left: 16px; padding-right: 16px; }
+}
+
+/* very small phones: collapse remaining 2-up grids to 1 column */
+@media (max-width: 380px) {
+  .leadbar { grid-template-columns: 1fr; }
+  .specs-grid { grid-template-columns: 1fr; }
+  .lead-mini { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   HERO / TRUST ROWS — let trust badges wrap instead of clipping
+   off the right edge.
+   ============================================================ */
+@media (max-width: 768px) {
+  .hero-trust { gap: 12px 18px; }
+  .hero-trust span { font-size: var(--t-xs); }
+  .searchbar { flex-wrap: wrap; border-radius: var(--r-lg); padding: 10px; }
+  .searchbar input { width: 100%; padding: 6px 8px; }
+  .searchbar .btn { width: 100%; justify-content: center; }
+}
+
+/* ============================================================
+   DASHBOARD — tidy the topbar on phones: drop the shrunken search
+   pill (search lives in the body), keep title + actions clean.
+   ============================================================ */
+@media (max-width: 700px) {
+  .topbar { padding: 12px 16px; gap: 10px; }
+  .topbar h1 { flex: 1; font-size: var(--t-base); }
+  .topbar .tb-search, .topbar .tb-spacer { display: none; }
+  .content { padding: 18px 16px; }
+  .dash .side { padding: 8px 12px; gap: 6px; }
+}
+
+/* ============================================================
+   FOOTER — single column on small phones, centered.
+   ============================================================ */
+@media (max-width: 480px) {
+  .footer { padding: 44px 0 28px; }
+  .footer-top { grid-template-columns: 1fr; gap: 28px; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: 10px; }
+}
+
+/* ============================================================
+   MODALS — full-height sheet feel on small phones.
+   ============================================================ */
+@media (max-width: 480px) {
+  .lead-overlay { padding: 0; align-items: flex-end; }
+  .lead-modal { max-width: 100%; max-height: 94vh; border-radius: var(--r-xl) var(--r-xl) 0 0; }
+}

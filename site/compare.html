@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" class="theme-light" data-dp>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>EV vs Hybrid vs Petrol — true 5-year cost · CarPrices.ae</title>
+<meta name="description" content="Side-by-side UAE cost of ownership for electric, hybrid and petrol over 3 or 5 years — energy, depreciation, insurance and finance on real Emirates tariffs." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/tokens.css" />
+<link rel="stylesheet" href="css/app.css" />
+<link rel="stylesheet" href="css/market.css" />
+<script>(function(){try{var r=document.documentElement;var th=localStorage.getItem('cp_theme')||'light';r.classList.remove('theme-light','theme-dark');r.classList.add(th==='light'?'theme-light':'theme-dark');var t=JSON.parse(localStorage.getItem('cp_tweaks_v1')||'{}'),A={blue:['#2e9bff','#1f86ec','#1768c2','46 155 255'],teal:['#15bda6','#0fa892','#0b8676','21 189 166'],amber:['#e0a23c','#cf8f29','#a9711d','224 162 60'],indigo:['#6366f1','#5457e8','#4145c9','99 102 241'],emerald:['#0fa37a','#0c8e6a','#0a7456','15 163 122'],crimson:['#e5484d','#d23640','#b02530','229 72 77']},a=(t.accentSet&&t.accentSet.length===4)?t.accentSet:(A[t.accent]||A.blue);r.style.setProperty('--accent',a[0]);r.style.setProperty('--accent-600',a[1]);r.style.setProperty('--accent-700',a[2]);r.style.setProperty('--accent-glow',a[3]);if(t.edges==='sharp'){r.style.setProperty('--r-sm','2px');r.style.setProperty('--r-md','4px');r.style.setProperty('--r-lg','6px');r.style.setProperty('--r-xl','8px');}}catch(e){}})();</script>
+<style>
+.cmp-head { padding: 38px 0 0; }
+.crumb { font-family: var(--font-mono); font-size: var(--t-xs); letter-spacing: .08em; color: var(--text-dim); text-transform: uppercase; margin-bottom: 14px; }
+.crumb a:hover { color: var(--accent); }
+.cmp-head h1 { font-size: var(--t-h2); max-width: 18ch; }
+.cmp-head h1 .gpos { color: var(--pos); } .cmp-head h1 .gacc { color: var(--accent); } .cmp-head h1 .gneg { color: var(--neg); }
+.cmp-head p { color: var(--text-mut); margin-top: 10px; max-width: 56ch; }
+
+.cmp-controls { display: flex; gap: 14px; flex-wrap: wrap; align-items: flex-end; margin-top: 26px; padding: 18px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-sm); }
+.cmp-controls .cc-field { display: grid; gap: 8px; }
+.cmp-controls .cc-k { font-family: var(--font-mono); font-size: var(--t-xs); letter-spacing: .1em; text-transform: uppercase; color: var(--text-dim); }
+.cc-grow { flex: 1; min-width: 200px; }
+
+/* verdict cards */
+.verdicts { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: 28px; }
+@media (max-width: 860px){ .verdicts { grid-template-columns: 1fr; } }
+.vcard { position: relative; padding: 24px; border-radius: var(--r-xl); border: 1px solid var(--line); background: var(--surface); transition: border-color .25s, box-shadow .25s, transform .25s; overflow: hidden; }
+.vcard.win { border-color: color-mix(in oklab, var(--pos) 55%, transparent); box-shadow: 0 20px 50px color-mix(in oklab, var(--pos) 18%, transparent); }
+.vcard .ribbon { position: absolute; top: 16px; right: 16px; font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; padding: 5px 9px; border-radius: var(--r-pill); }
+.vcard.win .ribbon { background: var(--pos); color: #04231a; }
+.vcard:not(.win) .ribbon { background: var(--bg-2); color: var(--text-dim); }
+.vhead { display: flex; align-items: center; gap: 12px; }
+.vbadge { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font-family: var(--font-mono); font-weight: 700; font-size: 18px; color: #fff; }
+.vname { font-family: var(--font-display); font-weight: 700; font-size: var(--t-h4); }
+.vname small { display: block; font-family: var(--font-mono); font-weight: 500; font-size: var(--t-xs); color: var(--text-dim); letter-spacing: .04em; }
+.vph { aspect-ratio: 16/9; margin: 18px 0; border-radius: var(--r-md); }
+.vnet { font-family: var(--font-mono); font-size: var(--t-xs); letter-spacing: .08em; text-transform: uppercase; color: var(--text-dim); }
+.vbig { font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem,4.5vw,2.7rem); letter-spacing: -.02em; line-height: 1; margin: 4px 0 2px; }
+.vsub { font-size: var(--t-sm); color: var(--text-mut); }
+.vsub b { font-family: var(--font-mono); }
+.vrows { margin-top: 18px; display: grid; gap: 0; }
+.vrow { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); font-size: var(--t-sm); }
+.vrow .vk { color: var(--text-mut); }
+.vrow .vv { font-family: var(--font-mono); font-weight: 600; }
+.vrow .vv.best { color: var(--pos); }
+
+/* composition chart */
+.chart-card { margin-top: 22px; padding: 28px; }
+.chart-card h3 { font-size: var(--t-h3); }
+.chart-card .ch-sub { color: var(--text-mut); margin-top: 6px; font-size: var(--t-sm); }
+.chart-legend { display: flex; gap: 16px; flex-wrap: wrap; margin: 22px 0 20px; }
+.chart-legend span { display: inline-flex; align-items: center; gap: 7px; font-size: var(--t-xs); color: var(--text-mut); font-family: var(--font-mono); }
+.chart-legend i { width: 11px; height: 11px; border-radius: 3px; }
+.bars { display: grid; gap: 20px; }
+.bar-row { display: grid; grid-template-columns: 92px 1fr 110px; align-items: center; gap: 16px; }
+@media (max-width:600px){ .bar-row { grid-template-columns: 70px 1fr; } .bar-row .bar-total { grid-column: 2; text-align: right; } }
+.bar-row .bar-name { font-weight: 700; font-family: var(--font-display); }
+.bar-row .bar-name small { display: block; font-family: var(--font-mono); font-size: 10px; color: var(--text-dim); font-weight: 500; text-transform: uppercase; letter-spacing: .04em; }
+.bar-track { display: flex; height: 30px; border-radius: var(--r-sm); overflow: hidden; background: var(--bg-2); }
+.bar-track span { transition: width .6s var(--ease); }
+.bar-total { font-family: var(--font-mono); font-weight: 700; text-align: right; font-size: var(--t-lg); }
+
+/* detail table */
+.tbl-card { margin-top: 22px; padding: 0; overflow: hidden; }
+.tbl-scroll { overflow-x: auto; }
+table.cmp-tbl { width: 100%; border-collapse: collapse; min-width: 560px; }
+table.cmp-tbl th, table.cmp-tbl td { padding: 16px 20px; text-align: right; }
+table.cmp-tbl th:first-child, table.cmp-tbl td:first-child { text-align: left; }
+table.cmp-tbl thead th { font-family: var(--font-mono); font-size: var(--t-xs); letter-spacing: .06em; text-transform: uppercase; color: var(--text-dim); border-bottom: 1px solid var(--line-2); font-weight: 600; }
+table.cmp-tbl thead th .pt-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+table.cmp-tbl tbody td { border-bottom: 1px solid var(--line); font-family: var(--font-mono); font-size: var(--t-sm); font-weight: 600; }
+table.cmp-tbl tbody td.rk { font-family: var(--font-body); font-weight: 500; color: var(--text-mut); }
+table.cmp-tbl tbody tr:hover { background: var(--surface-2); }
+table.cmp-tbl td.best { color: var(--pos); position: relative; }
+table.cmp-tbl td.best::after { content:"BEST"; font-family: var(--font-mono); font-size: 8px; letter-spacing: .08em; color: var(--pos); margin-left: 6px; vertical-align: super; }
+table.cmp-tbl tfoot td { padding: 18px 20px; font-family: var(--font-mono); font-weight: 800; font-size: var(--t-base); border-top: 2px solid var(--line-2); }
+table.cmp-tbl tfoot td.best { color: var(--pos); }
+
+.insight { margin-top: 22px; padding: 24px 28px; border-radius: var(--r-lg); background: var(--d-bg-2); color: var(--d-text); display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.insight .in-big { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.8rem,4vw,2.6rem); color: var(--pos); line-height: 1; }
+.insight .in-txt { flex: 1; min-width: 240px; color: var(--d-text-mut); }
+.insight .in-txt b { color: var(--d-text); }
+
+.assump { margin-top: 22px; display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
+@media (max-width:700px){ .assump { grid-template-columns: 1fr 1fr; } }
+.assump .ac { padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
+.assump .ac .ak { font-family: var(--font-mono); font-size: var(--t-xs); color: var(--text-dim); text-transform: uppercase; letter-spacing: .06em; }
+.assump .ac .av { font-family: var(--font-mono); font-weight: 700; font-size: var(--t-lg); margin-top: 6px; }
+</style>
+</head>
+<body data-datapage>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="nav-logo" aria-label="CarPrices.ae home">
+      <img class="logo-light" src="assets/logo-white.png" alt="CarPrices.ae" />
+      <img class="logo-dark" src="assets/logo.png" alt="CarPrices.ae" />
+    </a>
+    <nav class="nav-links">
+      <a href="browse.html">Buy New</a>
+      <a href="concierge.html" class="ai-link"><span class="ai-spark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg></span>AI Finder</a>
+      <a href="compare.html" class="active">Compare</a>
+      <a href="#" data-lead="finance">Car Finance</a>
+      <a href="#" data-lead="insurance">Insurance</a>
+    </nav>
+    <div class="nav-spacer"></div>
+    <div class="nav-actions">
+      <button class="theme-toggle" data-theme-toggle aria-label="Toggle light/dark">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
+      </button>
+      <a href="#" data-lead="tradein" class="btn btn-ghost btn-sm nav-mobile-cta">Sell your car</a>
+      <button class="nav-burger" aria-label="Menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="nav-sheet">
+  <a href="browse.html">Buy New</a><a href="concierge.html">AI Finder</a><a href="compare.html">Compare</a><a href="#" data-lead="finance">Car Finance</a><a href="#" data-lead="insurance">Insurance</a><a href="#" data-lead="tradein">Sell your car</a><a href="calculator.html">Cost Calculator</a>
+</div>
+
+<section class="wrap cmp-head">
+  <div class="crumb"><a href="index.html">Home</a> / Compare powertrains</div>
+  <h1>The fuel debate, settled in <span class="gpos">dirhams</span>.</h1>
+  <p>Same car class, same UAE driving. We run electric, hybrid and petrol over your real holding period — energy, depreciation, insurance and finance included.</p>
+
+  <div class="cmp-controls">
+    <div class="cc-field cc-grow">
+      <span class="cc-k">Vehicle class</span>
+      <div class="seg seg-accent" id="vclass" data-val="midsuv">
+        <button data-v="sedan" aria-pressed="false">Sedan</button>
+        <button data-v="midsuv" aria-pressed="true">Mid SUV</button>
+        <button data-v="largesuv" aria-pressed="false">Large SUV</button>
+      </div>
+    </div>
+    <div class="cc-field cc-grow">
+      <span class="cc-k">Daily distance · <span id="kmLbl" style="color:var(--accent)">55 km</span></span>
+      <input type="range" id="dailyKm" class="rng-filled" min="10" max="160" step="5" value="55" />
+    </div>
+    <div class="cc-field">
+      <span class="cc-k">Hold for</span>
+      <div class="seg" id="horizon" data-val="5">
+        <button data-v="3" aria-pressed="false">3 yrs</button>
+        <button data-v="5" aria-pressed="true">5 yrs</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" style="padding-bottom:80px;">
+  <div class="verdicts" id="verdicts"></div>
+
+  <div class="card chart-card">
+    <h3>Net cost over <span id="chHorizon">5</span> years</h3>
+    <p class="ch-sub">What each powertrain actually costs you after you sell — purchase, energy, upkeep and finance, minus resale.</p>
+    <div class="chart-legend">
+      <span><i style="background:var(--neg)"></i> Depreciation</span>
+      <span><i style="background:#5ad1e0"></i> Energy</span>
+      <span><i style="background:var(--warn)"></i> Insurance</span>
+      <span><i style="background:#9b8cff"></i> Salik + service</span>
+      <span><i style="background:var(--accent)"></i> Finance interest</span>
+    </div>
+    <div class="bars" id="bars"></div>
+  </div>
+
+  <div class="card tbl-card">
+    <div class="tbl-scroll">
+      <table class="cmp-tbl" id="cmpTbl"></table>
+    </div>
+  </div>
+
+  <div class="insight" id="insight"></div>
+
+  <div class="assump">
+    <div class="ac"><div class="ak">Petrol (Super 98)</div><div class="av">AED 2.99<span style="font-size:.6em;color:var(--text-dim)">/L</span></div></div>
+    <div class="ac"><div class="ak">Home charging</div><div class="av">AED 0.30<span style="font-size:.6em;color:var(--text-dim)">/kWh</span></div></div>
+    <div class="ac"><div class="ak">Salik per gate</div><div class="av">AED 4.00</div></div>
+    <div class="ac"><div class="ak">Registration</div><div class="av">AED 420<span style="font-size:.6em;color:var(--text-dim)">/yr</span></div></div>
+  </div>
+</section>
+
+<footer class="footer theme-dark">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand"><img src="assets/logo-white.png" alt="CarPrices.ae" /><p>The UAE car-cost decision engine. See what it really costs to own — before you buy.</p></div>
+      <div class="footer-col"><h5>Buy</h5><a href="browse.html">New cars</a><a href="compare.html">Compare</a><a href="calculator.html">Cost calculator</a><a href="#" data-lead="best-price">Get best price</a></div>
+      <div class="footer-col"><h5>Services</h5><a href="#" data-lead="finance">Car finance</a><a href="#" data-lead="insurance">Insurance</a><a href="#" data-lead="tradein">Sell / trade-in</a><a href="#" data-lead="testdrive">Book test drive</a></div>
+      <div class="footer-col"><h5>Company</h5><a href="#">About</a><a href="#">How we calculate</a><a href="#">For dealers</a><a href="#">Contact</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 CarPrices.ae · Figures are illustrative estimates for design preview.</span><span class="mono">العربية متاح · RTL-ready</span></div>
+  </div>
+</footer>
+
+<script src="js/shared.js"></script>
+<script src="js/costmodel.js"></script>
+<script>
+(function(){
+  var CLASS = {
+    sedan:    { label:'Compact sedan', stickers:{ice:95000, hybrid:112000, ev:165000} },
+    midsuv:   { label:'Mid-size SUV',  stickers:{ice:165000,hybrid:182000,ev:205000} },
+    largesuv: { label:'Large SUV',     stickers:{ice:265000,hybrid:290000,ev:360000} },
+  };
+  var PTS = [
+    { key:'ev',     name:'Electric', sub:'BEV', color:'var(--pos)' },
+    { key:'hybrid', name:'Hybrid',   sub:'HEV', color:'var(--accent)' },
+    { key:'ice',    name:'Petrol',   sub:'ICE', color:'var(--neg)' },
+  ];
+  var state = { cls:'midsuv', dailyKm:55, horizon:5 };
+
+  function setFill(el){ var min=+el.min,max=+el.max,v=+el.value; el.style.setProperty('--fill', ((v-min)/(max-min)*100)+'%'); }
+  var km = document.getElementById('dailyKm'); setFill(km);
+  km.addEventListener('input', function(){ state.dailyKm=+km.value; setFill(km); document.getElementById('kmLbl').textContent=km.value+' km'; render(); });
+
+  function seg(id, key, cast){
+    var box=document.getElementById(id);
+    box.querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click', function(){
+        box.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false');});
+        b.setAttribute('aria-pressed','true'); box.dataset.val=b.dataset.v;
+        state[key]= cast?cast(b.dataset.v):b.dataset.v; render();
+      });
+    });
+  }
+  seg('vclass','cls'); seg('horizon','horizon',Number);
+
+  function calc(ptKey){
+    var sticker = CLASS[state.cls].stickers[ptKey];
+    var inp = { sticker:sticker, powertrain:ptKey, dailyKm:state.dailyKm, salikGates:4, insRate:4, downPct:20, apr:3.5, termYears:state.horizon, ownYears:state.horizon };
+    var r = window.computeCost(inp);
+    var months = state.horizon*12;
+    var comp = {};
+    r.components.forEach(function(c){ comp[c.key]=c.value; });
+    var principal = sticker - r.down;
+    var interest = r.emi*months - principal;
+    var segs = [
+      { k:'dep',    v:r.depTotal,            color:'var(--neg)' },
+      { k:'energy', v:comp.fuel*months,      color:'#5ad1e0' },
+      { k:'ins',    v:comp.insurance*months, color:'var(--warn)' },
+      { k:'ss',     v:(comp.salik+comp.service)*months, color:'#9b8cff' },
+      { k:'int',    v:Math.max(0,interest),  color:'var(--accent)' },
+    ];
+    return { sticker:sticker, r:r, segs:segs, net:r.netCost, monthly:r.monthlyOutlay, energyMo:comp.fuel, dep:r.depTotal, resale:r.resale, months:months };
+  }
+
+  function render(){
+    document.getElementById('chHorizon').textContent = state.horizon;
+    var data = PTS.map(function(p){ return Object.assign({pt:p}, calc(p.key)); });
+    var minNet = Math.min.apply(null, data.map(function(d){return d.net;}));
+    var maxNet = Math.max.apply(null, data.map(function(d){return d.net;}));
+    var winner = data.find(function(d){return d.net===minNet;});
+    var loser  = data.find(function(d){return d.net===maxNet;});
+
+    // verdict cards
+    document.getElementById('verdicts').innerHTML = data.map(function(d){
+      var win = d.net===minNet;
+      var diff = d.net - minNet;
+      return '<div class="vcard'+(win?' win':'')+'">'+
+        '<span class="ribbon">'+(win?'★ Lowest cost':'+AED '+window.fmtAED(diff))+'</span>'+
+        '<div class="vhead"><div class="vbadge" style="background:'+d.pt.color+'">'+d.pt.sub[0]+'</div>'+
+          '<div class="vname">'+d.pt.name+'<small>'+CLASS[state.cls].label+'</small></div></div>'+
+        '<div class="ph vph"><span class="ph-tag">'+d.pt.name+' '+CLASS[state.cls].label+'</span></div>'+
+        '<div class="vnet">Net cost / '+state.horizon+' yrs</div>'+
+        '<div class="vbig" style="color:'+(win?'var(--pos)':'var(--text)')+'">AED '+window.fmtAED(d.net)+'</div>'+
+        '<div class="vsub">≈ <b>AED '+window.fmtAED(d.monthly)+'</b>/mo all-in</div>'+
+        '<div class="vrows">'+
+          '<div class="vrow"><span class="vk">Sticker price</span><span class="vv">AED '+window.fmtAED(d.sticker)+'</span></div>'+
+          '<div class="vrow"><span class="vk">Energy / month</span><span class="vv'+(d.energyMo===Math.min.apply(null,data.map(function(x){return x.energyMo;}))?' best':'')+'">AED '+window.fmtAED(d.energyMo)+'</span></div>'+
+          '<div class="vrow"><span class="vk">Depreciation</span><span class="vv">AED '+window.fmtAED(d.dep)+'</span></div>'+
+          '<div class="vrow"><span class="vk">Resale value</span><span class="vv">AED '+window.fmtAED(d.resale)+'</span></div>'+
+        '</div></div>';
+    }).join('');
+
+    // bars (scaled to maxNet)
+    document.getElementById('bars').innerHTML = data.map(function(d){
+      var segs = d.segs.map(function(s){
+        return '<span style="width:'+(s.v/maxNet*100)+'%;background:'+s.color+'" title="'+window.fmtAED(s.v)+'"></span>';
+      }).join('');
+      return '<div class="bar-row"><div class="bar-name">'+d.pt.name+'<small>'+d.pt.sub+'</small></div>'+
+        '<div class="bar-track">'+segs+'</div>'+
+        '<div class="bar-total" style="color:'+(d.net===minNet?'var(--pos)':'var(--text)')+'">AED '+window.fmtAED(d.net)+'</div></div>';
+    }).join('');
+
+    // table
+    var rows = [
+      ['Purchase price', function(d){return d.sticker;}, 'low'],
+      ['True cost / month', function(d){return d.monthly;}, 'low'],
+      ['Energy / month', function(d){return d.energyMo;}, 'low'],
+      ['Depreciation ('+state.horizon+'yr)', function(d){return d.dep;}, 'low'],
+      ['Resale value', function(d){return d.resale;}, 'high'],
+    ];
+    var head = '<thead><tr><th>Cost line</th>'+data.map(function(d){return '<th><span class="pt-dot" style="background:'+d.pt.color+'"></span>'+d.pt.name+'</th>';}).join('')+'</tr></thead>';
+    var body = '<tbody>'+rows.map(function(row){
+      var vals = data.map(row[1]);
+      var best = row[2]==='low'?Math.min.apply(null,vals):Math.max.apply(null,vals);
+      return '<tr><td class="rk">'+row[0]+'</td>'+data.map(function(d,i){
+        return '<td class="'+(vals[i]===best?'best':'')+'">AED '+window.fmtAED(vals[i])+'</td>';
+      }).join('')+'</tr>';
+    }).join('')+'</tbody>';
+    var foot = '<tfoot><tr><td>Net cost over '+state.horizon+' yrs</td>'+data.map(function(d){
+      return '<td class="'+(d.net===minNet?'best':'')+'">AED '+window.fmtAED(d.net)+'</td>';
+    }).join('')+'</tr></tfoot>';
+    document.getElementById('cmpTbl').innerHTML = head+body+foot;
+
+    // insight
+    var save = maxNet - minNet;
+    document.getElementById('insight').innerHTML =
+      '<div class="in-big">AED '+window.fmtAED(save)+'</div>'+
+      '<div class="in-txt">Over '+state.horizon+' years, going <b>'+winner.pt.name.toLowerCase()+'</b> instead of <b>'+loser.pt.name.toLowerCase()+'</b> keeps <b>AED '+window.fmtAED(save)+'</b> in your pocket — about <b>AED '+window.fmtAED(save/(state.horizon*12))+'/month</b>. '+(winner.pt.key==='ev'?'Higher upfront price, but cheap charging and lower upkeep win the long game.':'Lower energy and depreciation tip the balance.')+'</div>'+
+      '<a href="calculator.html" class="btn btn-primary">Model your own <span class="arr">→</span></a>';
+  }
+
+  render();
+})();
+</script>
+<script src="js/leads.js"></script>
+<script src="js/cars.js"></script>
+<script src="js/chatbot.js"></script>
+<script src="js/whatsapp.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/tweaks.js"></script>
+</body>
+</html>

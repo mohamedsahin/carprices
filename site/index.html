@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en" class="theme-dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CarPrices.ae — New cars in the UAE, priced honestly</title>
+<meta name="description" content="Find a new car in the UAE, see what it really costs to own, and get the best price from authorised dealers — plus finance, insurance and trade-in in one place." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/tokens.css" />
+<link rel="stylesheet" href="css/app.css" />
+<link rel="stylesheet" href="css/market.css" />
+<script>(function(){try{var r=document.documentElement;var th=localStorage.getItem('cp_theme')||'light';r.classList.remove('theme-light','theme-dark');r.classList.add(th==='light'?'theme-light':'theme-dark');var t=JSON.parse(localStorage.getItem('cp_tweaks_v1')||'{}'),A={blue:['#2e9bff','#1f86ec','#1768c2','46 155 255'],teal:['#15bda6','#0fa892','#0b8676','21 189 166'],amber:['#e0a23c','#cf8f29','#a9711d','224 162 60'],indigo:['#6366f1','#5457e8','#4145c9','99 102 241'],emerald:['#0fa37a','#0c8e6a','#0a7456','15 163 122'],crimson:['#e5484d','#d23640','#b02530','229 72 77']},a=(t.accentSet&&t.accentSet.length===4)?t.accentSet:(A[t.accent]||A.blue);r.style.setProperty('--accent',a[0]);r.style.setProperty('--accent-600',a[1]);r.style.setProperty('--accent-700',a[2]);r.style.setProperty('--accent-glow',a[3]);if(t.edges==='sharp'){r.style.setProperty('--r-sm','2px');r.style.setProperty('--r-md','4px');r.style.setProperty('--r-lg','6px');r.style.setProperty('--r-xl','8px');}}catch(e){}})();</script>
+<style>
+/* ===================== HERO (static, cinematic) ===================== */
+.hero { position: relative; overflow: hidden; background:
+  radial-gradient(120% 80% at 85% -10%, color-mix(in oklab, var(--accent) 20%, transparent), transparent 55%),
+  radial-gradient(70% 60% at 0% 110%, color-mix(in oklab, var(--accent) 12%, transparent), transparent 60%),
+  var(--bg-2); border-bottom: 1px solid var(--line); }
+.hero::before { content:""; position:absolute; inset:0; pointer-events:none;
+  background-image: linear-gradient(color-mix(in oklab, var(--text) 4%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklab, var(--text) 4%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px; mask-image: radial-gradient(90% 80% at 70% 30%, #000 20%, transparent 75%); }
+.hero-grid { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; padding: clamp(48px,8vh,96px) 0 clamp(40px,6vh,72px); }
+@media (max-width: 940px){ .hero-grid { grid-template-columns: 1fr; gap: 28px; } }
+.hero-copy .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 18px; }
+.hero-copy h1 { font-size: clamp(2.3rem, 5vw, 4rem); color: var(--text); max-width: 16ch; }
+.hero-copy h1 em { font-style: normal; color: var(--accent); }
+.hero-copy .lead { color: var(--text-mut); font-size: var(--t-lg); margin-top: 16px; max-width: 46ch; }
+.hero-search { margin-top: 26px; max-width: 540px; }
+.hero-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.hero-trust { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 24px; }
+.hero-trust span { display: inline-flex; align-items: center; gap: 8px; font-size: var(--t-sm); color: var(--text-mut); }
+.hero-trust svg { width: 16px; height: 16px; color: var(--pos); }
+
+/* hero visual */
+.hero-visual { position: relative; }
+.hv-stage { position: relative; aspect-ratio: 16/12; max-width: 520px; margin-left: auto; }
+.hv-slot { width: 100%; height: 100%; color: var(--text-mut); border: 1px solid var(--line-2); border-radius: var(--r-lg); background: color-mix(in oklab, var(--surface) 55%, transparent); }
+.hv-stage::after { content:""; position:absolute; left:50%; bottom:14%; width:74%; height:34%; transform:translateX(-50%); border-radius:50%; background: radial-gradient(closest-side, color-mix(in oklab, var(--accent) 26%, transparent), transparent 72%); filter: blur(10px); z-index:0; }
+.hv-truecost { position: absolute; left: -6%; bottom: 6%; z-index: 4; background: color-mix(in oklab, var(--surface) 92%, transparent); border: 1px solid var(--line-2); border-radius: var(--r-lg); padding: 16px 20px; backdrop-filter: blur(8px); box-shadow: var(--shadow-lg); }
+.hv-truecost .tk { font-family: var(--font-mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-mut); }
+.hv-truecost .tv { font-family: var(--font-display); font-weight: 800; font-size: 1.8rem; color: var(--text); line-height: 1; margin-top: 4px; }
+.hv-truecost .tv .cur { color: var(--accent); font-size: .6em; }
+.hv-truecost .tn { font-size: 11px; color: var(--text-dim); margin-top: 4px; }
+.hv-chip { position: absolute; z-index: 4; background: color-mix(in oklab, var(--surface) 88%, transparent); border: 1px solid color-mix(in oklab, var(--accent) 45%, var(--line-2)); border-radius: var(--r-pill); padding: 7px 13px; backdrop-filter: blur(8px); font-family: var(--font-mono); font-size: 12px; color: var(--text); box-shadow: var(--shadow-md); display: flex; align-items: center; gap: 7px; }
+.hv-chip .cdot { width: 7px; height: 7px; border-radius: 50%; }
+.hv-chip.c1 { top: 6%; right: 2%; } .hv-chip.c2 { top: 34%; left: -4%; } .hv-chip.c3 { top: 60%; right: -2%; }
+@media (max-width: 940px){ .hv-stage { margin: 0 auto; } }
+
+/* ===================== sections ===================== */
+.section { padding: clamp(48px,8vh,96px) 0; }
+.section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 34px; flex-wrap: wrap; }
+.section-head h2 { font-size: var(--t-h2); }
+.section-head p { color: var(--text-mut); max-width: 48ch; margin-top: 8px; }
+
+.pop-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+@media (max-width: 980px){ .pop-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px){ .pop-grid { grid-template-columns: 1fr; } }
+
+/* steps */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.step { padding: 26px; border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--surface); }
+.step .sn { font-family: var(--font-mono); font-size: var(--t-xs); color: var(--accent); letter-spacing: .1em; }
+.step h4 { font-size: var(--t-h4); margin: 14px 0 8px; }
+.step p { color: var(--text-mut); font-size: var(--t-sm); }
+@media (max-width: 860px){ .steps { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px){ .steps { grid-template-columns: 1fr; } }
+
+/* compare teaser */
+.cmp-teaser { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--line); border-radius: var(--r-xl); overflow: hidden; }
+.cmp-teaser .ct-left { padding: clamp(28px,4vw,52px); background: var(--surface); }
+.cmp-teaser .ct-right { padding: clamp(28px,4vw,52px); background: var(--bg-2); display: grid; gap: 14px; align-content: center; }
+.cmp-bar { display: grid; grid-template-columns: 90px 1fr auto; align-items: center; gap: 12px; }
+.cmp-bar .cb-name { font-family: var(--font-mono); font-size: var(--t-sm); }
+.cmp-bar .cb-track { height: 12px; border-radius: var(--r-pill); background: color-mix(in oklab, var(--text) 8%, transparent); overflow: hidden; }
+.cmp-bar .cb-fill { height: 100%; border-radius: var(--r-pill); }
+.cmp-bar .cb-val { font-family: var(--font-mono); font-size: var(--t-sm); font-weight: 600; }
+@media (max-width: 720px){ .cmp-teaser { grid-template-columns: 1fr; } }
+
+/* CTA band */
+.cta-band { background: linear-gradient(120deg, var(--accent-700), var(--accent)); color: #fff; border-radius: var(--r-xl); padding: clamp(36px,5vw,64px); text-align: center; position: relative; overflow: hidden; }
+.cta-band::after { content:""; position:absolute; inset:0; background-image: linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px); background-size: 40px 40px; mask-image: radial-gradient(70% 100% at 50% 0, #000, transparent); }
+.cta-band h2 { font-size: var(--t-h2); position: relative; }
+.cta-band p { color: rgba(255,255,255,.85); margin: 14px auto 26px; max-width: 46ch; position: relative; }
+.cta-band .btn { position: relative; }
+
+/* SEO guides band */
+.guides { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+@media (max-width: 880px){ .guides { grid-template-columns: 1fr 1fr; } }
+.guide { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); transition: all .18s var(--ease); }
+.guide:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+.guide .g-k { font-family: var(--font-mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-dim); }
+.guide .g-t { font-family: var(--font-display); font-weight: 700; font-size: var(--t-base); }
+.guide .g-go { font-family: var(--font-mono); font-size: var(--t-xs); color: var(--accent); margin-top: 4px; }
+
+/* AI assistant band */
+.ai-band { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-xl); background:
+  radial-gradient(110% 120% at 0% 0%, color-mix(in oklab, var(--accent) 14%, transparent), transparent 55%), var(--surface);
+  padding: clamp(28px,4vw,48px); display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+@media (max-width: 820px){ .ai-band { grid-template-columns: 1fr; } }
+.ai-band .aib-eyebrow { display: inline-flex; align-items: center; gap: 8px; }
+.ai-band .aib-eyebrow svg { width: 15px; height: 15px; }
+.ai-band h2 { font-size: var(--t-h2); margin: 14px 0 12px; }
+.ai-band p { color: var(--text-mut); max-width: 44ch; }
+.ai-band .aib-cta { margin-top: 22px; display: inline-flex; align-items: center; gap: 10px; }
+.aib-prompts { display: grid; gap: 10px; }
+.aib-prompt { display: flex; align-items: center; justify-content: space-between; gap: 14px; text-align: left; padding: 16px 18px; border: 1px solid var(--line-2); border-radius: var(--r-lg); background: var(--bg); cursor: pointer; transition: all .18s var(--ease); font-size: var(--t-base); color: var(--text); }
+.aib-prompt:hover { border-color: var(--accent); transform: translateX(3px); box-shadow: var(--shadow-sm); }
+.aib-prompt .aibp-q { display: flex; align-items: center; gap: 12px; }
+.aib-prompt .aibp-ico { width: 32px; height: 32px; border-radius: 9px; background: color-mix(in oklab, var(--accent) 14%, transparent); color: var(--accent); display: grid; place-items: center; flex-shrink: 0; }
+.aib-prompt .aibp-ico svg { width: 16px; height: 16px; }
+.aib-prompt .aibp-arr { color: var(--accent); opacity: 0; transition: opacity .15s, transform .15s; }
+.aib-prompt:hover .aibp-arr { opacity: 1; transform: translateX(2px); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="nav-logo" aria-label="CarPrices.ae home">
+      <img class="logo-light" src="assets/logo-white.png" alt="CarPrices.ae" />
+      <img class="logo-dark" src="assets/logo.png" alt="CarPrices.ae" />
+    </a>
+    <nav class="nav-links">
+      <a href="browse.html">Buy New</a>
+      <a href="concierge.html" class="ai-link"><span class="ai-spark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg></span>AI Finder</a>
+      <a href="compare.html">Compare</a>
+      <a href="#" data-lead="finance">Car Finance</a>
+    </nav>
+    <div class="nav-spacer"></div>
+    <div class="nav-actions">
+      <button class="theme-toggle" data-theme-toggle aria-label="Toggle light/dark">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
+      </button>
+      <a href="#" data-lead="tradein" class="btn btn-ghost btn-sm nav-mobile-cta">Sell your car</a>
+      <button class="nav-burger" aria-label="Menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="nav-sheet">
+  <a href="browse.html">Buy New</a><a href="concierge.html">AI Finder</a><a href="compare.html">Compare</a><a href="#" data-lead="finance">Car Finance</a><a href="#" data-lead="insurance">Insurance</a><a href="#" data-lead="tradein">Sell your car</a><a href="calculator.html">Cost Calculator</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="dot"></span> The UAE new-car marketplace</span>
+      <h1>Don't just see the price. See what it <em>really costs</em>.</h1>
+      <p class="lead">Find any new car in the Emirates, get the true cost to own, then let authorised dealers compete for your business.</p>
+      <form class="searchbar hero-search" onsubmit="return false;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" placeholder="Search make or model — e.g. Land Cruiser, RAV4, Tesla" aria-label="Search a car" />
+        <a href="browse.html" class="btn btn-primary">Search <span class="arr">→</span></a>
+      </form>
+      <div class="hero-tags">
+        <a href="browse.html" class="chip" style="color:var(--text-mut)">Popular SUVs</a>
+        <a href="browse.html" class="chip" style="color:var(--text-mut)">Hybrids</a>
+        <a href="browse.html" class="chip" style="color:var(--text-mut)">Under AED 120k</a>
+        <a href="compare.html" class="chip" style="color:var(--text-mut)">EV vs petrol</a>
+      </div>
+      <div class="hero-trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Authorised dealers</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> True cost on every car</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> No-obligation offers</span>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="aif" id="aif" data-step="intake">
+        <div class="aif-head">
+          <div class="aif-orb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg></div>
+          <div class="aif-tt"><h3>AI Car Finder</h3><span class="aif-live"><span class="dotg"></span> Live · answers in seconds</span></div>
+          <span class="aif-reset" id="aifReset">↺ Start over</span>
+        </div>
+        <div class="aif-rail" id="aifRail"><i class="on"></i><i></i><i></i><i></i></div>
+        <div class="aif-body">
+
+          <!-- STEP: intake -->
+          <div class="aif-step on" data-s="intake">
+            <div class="aif-q">What's your next car for?</div>
+            <div class="aif-chips" id="aifChips">
+              <button class="aif-chip" data-hint="a family with kids needing space and 7 seats" aria-pressed="false">Family</button>
+              <button class="aif-chip" data-hint="the lowest possible running cost and fuel economy" aria-pressed="false">Low running cost</button>
+              <button class="aif-chip" data-hint="off-road desert trips, 4x4 capability" aria-pressed="false">Off-road</button>
+              <button class="aif-chip" data-hint="an electric car" aria-pressed="false">Electric</button>
+              <button class="aif-chip" data-hint="a premium, luxury experience" aria-pressed="false">Luxury</button>
+              <button class="aif-chip" data-hint="an affordable, easy first car" aria-pressed="false">First car</button>
+            </div>
+            <div class="aif-bud-k"><span class="bk">Max budget</span><span class="bv" id="aifBudVal">AED 250,000</span></div>
+            <input type="range" id="aifBudget" class="rng-filled" min="50000" max="500000" step="10000" value="250000" />
+            <div class="aif-extra">
+              <input type="text" id="aifMore" placeholder="Anything else? e.g. Dubai commute, 5 seats…" />
+            </div>
+            <button class="btn btn-primary btn-lg aif-go" id="aifGo">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M3 12h4M5.6 5.6l2.8 2.8"/><path d="m13 11 8-3-3 8-2-3-3-2Z"/></svg>
+              Find my match
+            </button>
+          </div>
+
+          <!-- STEP: thinking -->
+          <div class="aif-step" data-s="thinking">
+            <div class="aif-think">
+              <div class="at-orb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg></div>
+              <div class="at-line" id="aifThinkLine">Reading your needs…</div>
+              <div class="at-sub">CarPrices AI · matching 18 models by true cost</div>
+            </div>
+          </div>
+
+          <!-- STEP: results -->
+          <div class="aif-step" data-s="results">
+            <div class="aif-res-k"><b id="aifResN">3</b> matches · ranked by true cost to own</div>
+            <div class="aif-rows" id="aifRows"></div>
+            <div class="aif-res-foot">Tap a car to see your deal · or <a href="browse.html">browse all 18</a></div>
+          </div>
+
+          <!-- STEP: deal -->
+          <div class="aif-step" data-s="deal">
+            <div class="aif-deal-back" id="aifBack">← Back to matches</div>
+            <div class="aif-deal-hd">
+              <div><div class="adh-mk" id="aifDealMk">Toyota</div><div class="adh-nm" id="aifDealNm">Land Cruiser</div></div>
+              <span class="aif-conf great" id="aifConf">★ Great price</span>
+            </div>
+            <div class="aif-deal-price">
+              <div><div class="adp-from">From</div><div class="adp-amt" id="aifDealPrice">AED 265,000</div></div>
+              <div class="adp-true"><div class="adt-v" id="aifDealTrue">AED 6,780</div><div class="adt-k">true cost / mo</div></div>
+            </div>
+            <div class="aif-deal-bar" id="aifDealBar"></div>
+            <div class="aif-deal-leg" id="aifDealLeg"></div>
+            <div class="aif-deal-ctas">
+              <button class="aif-pick primary" data-flow="best-price">
+                <span class="ap-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 11 3.83A2 2 0 0 0 9.59 3.24L4 3a1 1 0 0 0-1 1l.24 5.59a2 2 0 0 0 .59 1.41l9.59 9.59a2 2 0 0 0 2.82 0l4.59-4.59a2 2 0 0 0 0-2.82Z"/></svg></span>
+                <div><div class="ap-t">Get the best price</div><div class="ap-sub">Dealers compete — lowest offer wins</div></div>
+                <span class="ap-arr">→</span>
+              </button>
+              <button class="aif-pick" data-flow="finance">
+                <span class="ap-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>
+                <div><div class="ap-t">Get pre-approved</div><div class="ap-sub">Car-loan offers from UAE banks</div></div>
+                <span class="ap-arr">→</span>
+              </button>
+              <button class="aif-pick" data-flow="testdrive">
+                <span class="ap-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></span>
+                <div><div class="ap-t">Book a test drive</div><div class="ap-sub">Pick a time, a dealer confirms</div></div>
+                <span class="ap-arr">→</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP: lead -->
+          <div class="aif-step" data-s="lead">
+            <div class="aif-deal-back" id="aifLeadBack">← Back</div>
+            <div class="aif-lead-hd"><span class="alh-ico" id="aifLeadIco"></span><h3 id="aifLeadTitle">Get the best price</h3></div>
+            <div class="aif-lead-sub" id="aifLeadSub">Up to 5 authorised dealers will send their lowest offer. No obligation.</div>
+            <div class="aif-lead-car">
+              <div class="alc-th ph"></div>
+              <div><div class="alc-nm" id="aifLeadCar">Toyota Land Cruiser 2025</div><div class="alc-mt" id="aifLeadCarMt">From AED 265,000 · AED 6,780/mo true</div></div>
+            </div>
+            <div class="aif-field"><label>Full name</label><input type="text" id="aifName" placeholder="Your name" /><div class="aerr">Please enter your name</div></div>
+            <div class="aif-field phone"><label>Mobile number</label><div class="pwrap"><span class="cc">+971</span><input type="tel" id="aifPhone" inputmode="numeric" placeholder="50 123 4567" /></div><div class="aerr">Enter a valid UAE mobile</div></div>
+            <div class="aif-consent">By continuing you agree to be contacted by CarPrices.ae and partner dealers, banks &amp; insurers about your enquiry. No spam, ever.</div>
+            <button class="btn btn-primary btn-lg aif-submit" id="aifSubmit">Get my offers <span class="arr">→</span></button>
+            <div class="aif-trust-row">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Authorised dealers</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> No obligation</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Data never sold on</span>
+            </div>
+          </div>
+
+          <!-- STEP: success -->
+          <div class="aif-step" data-s="success">
+            <div class="aif-success">
+              <div class="as-ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg></div>
+              <h3 id="aifSuccTitle">You're in — dealers notified</h3>
+              <p id="aifSuccBody">We've sent your request to authorised dealers. Expect their best prices shortly.</p>
+              <div class="as-steps" id="aifSuccSteps"></div>
+              <div class="as-again">
+                <button class="btn btn-ghost" id="aifAgain">Find another</button>
+                <button class="btn btn-wa wa-inline" id="aifWa">Continue on WhatsApp</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEAD HOOK BAR -->
+<section class="section" style="padding-bottom:0;">
+  <div class="wrap">
+    <div class="leadbar">
+      <button class="lead-tile" data-lead="best-price">
+        <span class="lt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 11 3.83A2 2 0 0 0 9.59 3.24L4 3a1 1 0 0 0-1 1l.24 5.59a2 2 0 0 0 .59 1.41l9.59 9.59a2 2 0 0 0 2.82 0l4.59-4.59a2 2 0 0 0 0-2.82Z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg></span>
+        <div><h4>Get the best price</h4><p>Dealers compete to send their lowest offer.</p></div>
+        <span class="lt-go">Request offers →</span>
+      </button>
+      <button class="lead-tile" data-lead="finance">
+        <span class="lt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>
+        <div><h4>Car finance</h4><p>Pre-approved car-loan offers from UAE banks.</p></div>
+        <span class="lt-go">Get pre-approved →</span>
+      </button>
+      <button class="lead-tile" data-lead="insurance">
+        <span class="lt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg></span>
+        <div><h4>Insurance</h4><p>Compare comprehensive cover in minutes.</p></div>
+        <span class="lt-go">Get quotes →</span>
+      </button>
+      <button class="lead-tile" data-lead="tradein">
+        <span class="lt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M21 3 9 15"/><path d="M8 21H3v-5"/><path d="M3 21 15 9"/></svg></span>
+        <div><h4>Sell or trade-in</h4><p>Instant valuation, sell or swap your car.</p></div>
+        <span class="lt-go">Value my car →</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- AI ASSISTANT BAND -->
+<section class="section" style="padding-bottom:0;">
+  <div class="wrap reveal">
+    <div class="ai-band">
+      <div>
+        <span class="eyebrow aib-eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg> AI assistant · 24/7</span>
+        <h2>Not sure where to start? Just ask.</h2>
+        <p>CarPrices AI knows every model, every running cost and every UAE quirk — Salik, insurance, financing. Ask in your own words and get a straight answer in seconds.</p>
+        <button class="btn btn-primary btn-lg aib-cta" onclick="window.cpChat&&window.cpChat.open()">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
+          Chat with CarPrices AI
+        </button>
+      </div>
+      <div class="aib-prompts">
+        <button class="aib-prompt" data-ask="What's the best family SUV under AED 150,000 with low running costs?">
+          <span class="aibp-q"><span class="aibp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M5 17a2 2 0 0 1-2-2v-3l2-5h12l2 5v3a2 2 0 0 1-2 2M7 17v2M17 17v2"/></svg></span> Best family SUV under 150k?</span>
+          <span class="aibp-arr">→</span>
+        </button>
+        <button class="aib-prompt" data-ask="What does a Toyota Land Cruiser really cost to own per month in the UAE?">
+          <span class="aibp-q"><span class="aibp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span> What does a Land Cruiser really cost?</span>
+          <span class="aibp-arr">→</span>
+        </button>
+        <button class="aib-prompt" data-ask="Should I get an EV or a hybrid for mostly city driving in Dubai?">
+          <span class="aibp-q"><span class="aibp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-3 7h5l-3 7"/><circle cx="12" cy="12" r="10"/></svg></span> EV or hybrid for me?</span>
+          <span class="aibp-arr">→</span>
+        </button>
+        <button class="aib-prompt" data-ask="I have AED 90,000. What's a reliable first car that's cheap to insure and run?">
+          <span class="aibp-q"><span class="aibp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg></span> Best first car for AED 90k?</span>
+          <span class="aibp-arr">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POPULAR -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div><span class="eyebrow">Trending in the UAE</span><h2 style="margin-top:12px;">Popular new cars</h2></div>
+      <a href="browse.html" class="btn btn-ghost btn-sm">Browse all cars <span class="arr">→</span></a>
+    </div>
+    <div class="pop-grid" id="popGrid"></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div><span class="eyebrow">How it works</span><h2 style="margin-top:12px;">From sticker to driveway</h2></div>
+      <p>The only marketplace that shows the honest cost of ownership — then turns it into the best deal.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal" data-d="1"><span class="sn">01</span><h4>Search</h4><p>Any new car sold in the Emirates, by brand, body or budget.</p></div>
+      <div class="step reveal" data-d="2"><span class="sn">02</span><h4>See true cost</h4><p>Salik, insurance, fuel, depreciation &amp; finance — one monthly number.</p></div>
+      <div class="step reveal" data-d="3"><span class="sn">03</span><h4>Get offers</h4><p>Authorised dealers compete and send their best out-the-door price.</p></div>
+      <div class="step reveal" data-d="4"><span class="sn">04</span><h4>Drive away</h4><p>Add finance, insurance and trade-in — all in one place.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE TEASER -->
+<section class="section" style="padding-top:0;">
+  <div class="wrap reveal">
+    <div class="cmp-teaser">
+      <div class="ct-left">
+        <span class="eyebrow">EV vs Hybrid vs Petrol</span>
+        <h2 style="font-size:var(--t-h2); margin:14px 0 12px;">The fuel debate, settled in dirhams</h2>
+        <p class="muted" style="max-width:42ch;">We run every powertrain over 5 years on real UAE energy prices and depreciation, so you see who actually wins your wallet.</p>
+        <a href="compare.html" class="btn btn-solid" style="margin-top:24px;">Run the comparison <span class="arr">→</span></a>
+      </div>
+      <div class="ct-right">
+        <p class="mono" style="font-size:var(--t-xs); color:var(--text-dim); letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px;">5-year cost to own · mid-size SUV</p>
+        <div class="cmp-bar"><span class="cb-name">Hybrid</span><div class="cb-track"><div class="cb-fill" style="width:61%; background:var(--pos)"></div></div><span class="cb-val">189k</span></div>
+        <div class="cmp-bar"><span class="cb-name">Petrol</span><div class="cb-track"><div class="cb-fill" style="width:64%; background:var(--accent)"></div></div><span class="cb-val">199k</span></div>
+        <div class="cmp-bar"><span class="cb-name">Electric</span><div class="cb-track"><div class="cb-fill" style="width:70%; background:var(--warn)"></div></div><span class="cb-val">219k</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEO GUIDES -->
+<section class="section" style="padding-top:0;">
+  <div class="wrap reveal">
+    <div class="section-head" style="margin-bottom:24px">
+      <div><span class="eyebrow">Popular guides</span><h2 style="margin-top:12px;">Find by what matters</h2></div>
+      <a href="browse.html" class="btn btn-ghost btn-sm">All cars <span class="arr">→</span></a>
+    </div>
+    <div class="guides">
+      <a class="guide" href="seo.html?type=running"><span class="g-k">Lowest cost</span><span class="g-t">Cheapest cars to run</span><span class="g-go">View ranking →</span></a>
+      <a class="guide" href="seo.html?type=body&val=SUV"><span class="g-k">Family</span><span class="g-t">Best SUVs in the UAE</span><span class="g-go">View ranking →</span></a>
+      <a class="guide" href="seo.html?type=pt&val=ev"><span class="g-k">Electric</span><span class="g-t">Best EVs in the UAE</span><span class="g-go">View ranking →</span></a>
+      <a class="guide" href="seo.html?type=brand&val=Toyota"><span class="g-k">By brand</span><span class="g-t">Toyota prices</span><span class="g-go">View ranking →</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section class="section" style="padding-top:0;">
+  <div class="wrap reveal">
+    <div class="section-head" style="margin-bottom:24px">
+      <div><span class="eyebrow">Fresh from the newsroom</span><h2 style="margin-top:12px;">Latest car news</h2></div>
+      <a href="news.html" class="btn btn-ghost btn-sm">All news <span class="arr">→</span></a>
+    </div>
+    <div class="pop-grid" id="newsGrid"></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section" style="padding-top:0;">
+  <div class="wrap reveal">
+    <div class="cta-band">
+      <h2>Know the real number before you sign.</h2>
+      <p>See the true cost, get competing dealer offers, and sort finance &amp; insurance — without leaving CarPrices.ae.</p>
+      <a href="browse.html" class="btn btn-lg" style="background:#fff; color:var(--accent-700);">Browse new cars <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer theme-dark">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="assets/logo-white.png" alt="CarPrices.ae" />
+        <p>The UAE new-car marketplace. See the true cost, get the best dealer price.</p>
+      </div>
+      <div class="footer-col"><h5>Buy</h5><a href="browse.html">New cars</a><a href="compare.html">Compare</a><a href="calculator.html">Cost calculator</a><a href="#" data-lead="best-price">Get best price</a></div>
+      <div class="footer-col"><h5>Guides</h5><a href="seo.html?type=running">Cheapest to run</a><a href="seo.html?type=body&val=SUV">Best SUVs</a><a href="seo.html?type=pt&val=ev">Best EVs</a><a href="seo.html?type=brand&val=Toyota">Toyota prices</a></div>
+      <div class="footer-col"><h5>Services</h5><a href="#" data-lead="finance">Car finance</a><a href="#" data-lead="insurance">Insurance</a><a href="#" data-lead="tradein">Sell / trade-in</a><a href="#" data-lead="testdrive">Book test drive</a></div>
+      <div class="footer-col"><h5>Company</h5><a href="#">About</a><a href="#">How we calculate</a><a href="#">For dealers</a><a href="#">Contact</a></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CarPrices.ae · Figures are illustrative estimates for design preview.</span>
+      <span class="mono">العربية متاح · RTL-ready</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/shared.js"></script>
+<script src="js/costmodel.js"></script>
+<script src="js/cars.js"></script>
+<script src="js/leads.js"></script>
+<script>
+(function(){
+  var pop = (window.CARS || []).slice(0, 6);
+  document.getElementById('popGrid').innerHTML = pop.map(function(c){
+    var name=c.brand+' '+c.model+' '+c.year;
+    var href=c.href||'model.html';
+    var media=c.img
+      ? '<img src="'+c.img+'" alt="'+name+'" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain">'
+      : '<span class="ph-tag">'+c.brand+' '+c.model+'</span>';
+    return '<div class="lcard card card-hover">'+
+      '<div class="lc-media'+(c.img?'':' ph')+'"'+(c.img?' style="background:#f4f6f9"':'')+'><span class="pbadge '+c.priceRating+'"><span class="pb-dot"></span>'+window.PRLABEL[c.priceRating]+'</span>'+
+        media+'<a href="'+href+'" class="lc-media-link" aria-label="View '+name+'"></a></div>'+
+      '<div class="lc-body"><span class="lc-mk">'+c.brand+' · '+window.PTLABEL[c.pt]+' '+c.body+'</span>'+
+        '<div class="lc-title"><a href="'+href+'"><h3>'+c.model+'</h3></a></div>'+
+        '<div class="lc-price"><div><div class="lc-from">From</div><div class="lc-amt">AED '+window.fmtAED(c.priceFrom)+'</div></div>'+
+          '<div class="lc-true"><div class="lt-v">AED '+window.fmtAED(c.tc)+'</div><div class="lt-k">True / month</div></div></div>'+
+        '<div class="lc-foot"><span class="lc-offers"><b>'+c.offers+'</b> dealer offers</span>'+
+          '<button class="btn btn-primary btn-sm lc-cta" data-lead="best-price" data-lead-car="'+name+'">Get best price</button></div>'+
+      '</div></div>';
+  }).join('');
+
+  // Latest news (real articles from the database)
+  fetch('/api/news').then(function(r){ return r.json(); }).then(function(items){
+    var grid = document.getElementById('newsGrid');
+    if (!grid || !items || !items.length) return;
+    grid.innerHTML = items.map(function(a){
+      var cover = a.cover
+        ? '<img src="'+a.cover+'" alt="'+a.title+'" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">'
+        : '<span class="ph-tag">'+a.category+'</span>';
+      return '<a class="lcard card card-hover" href="'+a.href+'" style="overflow:hidden">'+
+        '<div class="lc-media'+(a.cover?'':' ph')+'" style="aspect-ratio:16/10">'+cover+'</div>'+
+        '<div class="lc-body"><span class="lc-mk">'+a.category+' · '+a.readMinutes+' min read</span>'+
+          '<div class="lc-title"><h3>'+a.title+'</h3></div>'+
+          '<div class="lc-foot"><span class="lc-offers">'+a.author+'</span><span class="lc-offers">'+a.date+'</span></div>'+
+        '</div></a>';
+    }).join('');
+  }).catch(function(){});
+
+  // AI starter prompts → open chatbot pre-loaded
+  document.querySelectorAll('.aib-prompt').forEach(function(b){
+    b.addEventListener('click', function(){
+      var q = b.getAttribute('data-ask');
+      if (window.cpChat) window.cpChat.open(q);
+    });
+  });
+})();
+</script>
+<script src="js/aifunnel.js"></script>
+<script src="js/chatbot.js"></script>
+<script src="js/whatsapp.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/tweaks.js"></script>
+</body>
+</html>
